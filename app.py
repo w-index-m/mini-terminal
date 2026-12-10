@@ -79,7 +79,7 @@ class Terminal(App):
     def draw(self, symbol: str, df) -> None:
         ma50 = df["close"].rolling(50).mean()
         ma200 = df["close"].rolling(200).mean()
-        d = df.tail(120)
+        d = df.tail(60)
         widget = self.query_one("#chart", PlotextPlot)
         p = widget.plt
         p.clear_figure()
@@ -88,9 +88,9 @@ class Terminal(App):
         dates = [f"{i:%Y-%m-%d}" for i in d.index]
         p.candlestick(dates, {k.title(): d[k].tolist() for k in ("open", "high", "low", "close")})
         for series, color, label in ((ma50, "orange", "MA50"), (ma200, "cyan", "MA200")):
-            s = series.tail(120)
+            s = series.tail(60)
             if s.notna().all():
-                p.plot(dates, s.tolist(), color=color, label=label)
+                p.plot(dates, s.tolist(), color=color, label=label, marker="braille")
         p.title(f"{symbol} 日足")
         widget.refresh()
         self.say(f"{symbol} 終値 {df['close'].iloc[-1]:,.2f} ({df.index[-1]:%Y-%m-%d})")
