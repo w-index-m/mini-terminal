@@ -1,0 +1,7 @@
+{
+  "name": "mini-terminal",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "postCreateCommand": "pip install -r requirements.txt && openbb-build",
+  "forwardPorts": [8000],
+  "secrets": { "FRED_API_KEY": { "description": "任意。米10年債の表示に使用" } }
+}
