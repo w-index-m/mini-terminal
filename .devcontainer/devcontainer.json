@@ -1,7 +1,0 @@
-{
-  "name": "stock-app",
-  "image": "mcr.microsoft.com/devcontainers/python:3.13",
-  "postCreateCommand": "pip install -r requirements.txt",
-  "postAttachCommand": "streamlit run app.py --server.headless true",
-  "forwardPorts": [8501]
-}
