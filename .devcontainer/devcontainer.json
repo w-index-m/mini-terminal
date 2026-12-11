@@ -1,7 +1,7 @@
 {
-  "name": "mini-terminal",
+  "name": "stock-app",
   "image": "mcr.microsoft.com/devcontainers/python:3.13",
-  "postCreateCommand": "pip install -r requirements.txt && openbb-build",
-  "forwardPorts": [8000],
-  "secrets": { "FRED_API_KEY": { "description": "任意。米10年債の表示に使用" } }
+  "postCreateCommand": "pip install -r requirements.txt",
+  "postAttachCommand": "streamlit run app.py --server.headless true",
+  "forwardPorts": [8501]
 }
